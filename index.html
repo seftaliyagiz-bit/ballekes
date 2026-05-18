@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BALLEKES — Boulettes Belges Authentiques · Bruxelles</title>
+  <meta name="description" content="BALLEKES, le restaurant de boulettes belges authentiques à Bruxelles. 100% bœuf belge, frites Bintje, bières artisanales. Rue Sainte-Catherine 37.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    /* ——— CUSTOM PROPERTIES ——— */
+    :root {
+      --bg:       #0d0d0d;
+      --yellow:   #f5c518;
+      --brown:    #6b3a1f;
+      --cream:    #fdf6e3;
+      --black:    #000000;
+      --card:     #1a1a1a;
+      --ff-disp:  'Bebas Neue', sans-serif;
+      --ff-serif: 'Playfair Display', serif;
+      --ff-body:  'DM Sans', sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--cream);
+      font-family: var(--ff-body);
+      font-weight: 300;
+      line-height: 1.75;
+      overflow-x: hidden;
+    }
+
+    /* ——— PROGRESS BAR ——— */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      width: 0%;
+      height: 3px;
+      background: linear-gradient(to right, var(--yellow), var(--brown));
+      z-index: 9999;
+      transition: width 0.08s linear;
+    }
+
+    /* ——— NAVBAR ——— */
+    nav {
+      position: fixed;
+      top: 3px; left: 0; right: 0;
+      height: 64px;
+      background: var(--black);
+      border-bottom: 2px solid var(--yellow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      z-index: 1000;
+    }
+
+    .nav-brand { text-decoration: none; display: flex; flex-direction: column; line-height: 1.1; }
+    .nav-brand-name {
+      font-family: var(--ff-disp);
+      font-size: 2rem;
+      color: var(--yellow);
+      letter-spacing: 0.04em;
+    }
+    .nav-brand-sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.65rem;
+      color: var(--cream);
+      opacity: 0.7;
+      letter-spacing: 0.08em;
+    }
+
+    .nav-right { display: flex; align-items: center; gap: 2rem; }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: var(--cream);
+      text-decoration: none;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--yellow); }
+
+    .lang-toggle {
+      font-family: var(--ff-disp);
+      font-size: 0.95rem;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      cursor: default;
+      user-select: none;
+      display: flex;
+      align-items: center;
+      gap: 0.3em;
+    }
+    .lang-toggle button {
+      background: none;
+      border: none;
+      font-family: var(--ff-disp);
+      font-size: 0.95rem;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      padding: 0;
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+    .lang-toggle button.active {
+      opacity: 1;
+      border-bottom: 1px solid var(--yellow);
+    }
+    .lang-sep { opacity: 0.35; font-size: 0.8rem; }
+
+    .hamburger {
+      display: none;
+      background: none;
+      border: none;
+      color: var(--yellow);
+      font-size: 1.4rem;
+      cursor: pointer;
+      padding: 0.2rem;
+    }
+
+    /* ——— MOBILE NAV ——— */
+    @media (max-width: 768px) {
+      .nav-links {
+        display: none;
+        position: fixed;
+        top: 67px; left: 0; right: 0;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        padding: 2rem 0;
+        background: var(--black);
+        border-bottom: 2px solid var(--yellow);
+        z-index: 998;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a { font-size: 1rem; }
+      .hamburger { display: block; }
+      .nav-right { gap: 1rem; }
+    }
+
+    /* ——— UTILITIES ——— */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .text-center { text-align: center; }
+
+    .section-title {
+      font-family: var(--ff-disp);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      color: var(--brown);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.4rem;
+    }
+    .section-title.light { color: var(--yellow); }
+
+    .section-sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--brown);
+      opacity: 0.85;
+      margin-bottom: 3rem;
+    }
+    .section-sub.light { color: var(--cream); opacity: 0.7; }
+
+    /* ——— FADE-UP ——— */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ——— HERO ——— */
+    #hero {
+      min-height: 100vh;
+      padding-top: 67px;
+      background-image: url('https://images.unsplash.com/photo-1544025162-d76694265947?w=1600&auto=format&fit=crop');
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.72);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 820px;
+      padding: 3rem 2rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--yellow);
+      color: var(--black);
+      font-family: var(--ff-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 0.38rem 1rem;
+      border-radius: 2px;
+    }
+
+    .hero-title {
+      font-family: var(--ff-disp);
+      font-size: clamp(5.5rem, 18vw, 12rem);
+      color: var(--yellow);
+      line-height: 0.88;
+      letter-spacing: 0.02em;
+    }
+
+    .hero-sub {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: clamp(1.05rem, 2.5vw, 1.4rem);
+      color: var(--cream);
+      line-height: 1.5;
+    }
+
+    .hero-quote {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.92rem;
+      color: var(--yellow);
+      opacity: 0.9;
+    }
+
+    .hero-icons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0.6rem 1.4rem;
+    }
+    .hero-icon-item {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.83rem;
+      color: var(--cream);
+      letter-spacing: 0.04em;
+    }
+    .hero-icon-item img { width: 20px; height: 20px; }
+    .hero-sep { color: var(--yellow); opacity: 0.3; font-size: 1rem; }
+
+    .hero-info {
+      font-size: 0.82rem;
+      color: var(--cream);
+      letter-spacing: 0.08em;
+      opacity: 0.8;
+    }
+
+    .hero-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-size: 0.83rem;
+      color: var(--cream);
+    }
+    .pulse-dot {
+      width: 9px; height: 9px;
+      background: var(--yellow);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 1.8s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50%       { transform: scale(1.55); opacity: 0.45; }
+    }
+
+    /* ——— CONCEPT ——— */
+    #concept {
+      background: var(--card);
+      padding: 5.5rem 0;
+    }
+    .concept-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.8rem;
+    }
+    .concept-card {
+      border: 1px solid var(--yellow);
+      border-radius: 8px;
+      padding: 2.5rem 2rem;
+      text-align: center;
+    }
+    .concept-icon { width: 46px; height: 46px; margin: 0 auto 1.2rem; display: block; }
+    .concept-title {
+      font-family: var(--ff-disp);
+      font-size: 1.55rem;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.8rem;
+    }
+    .concept-text { font-size: 0.9rem; color: var(--cream); opacity: 0.82; }
+
+    @media (max-width: 768px) { .concept-grid { grid-template-columns: 1fr; } }
+
+    /* ——— MENU ——— */
+    #menu {
+      background: var(--cream);
+      padding: 5.5rem 0;
+    }
+    #menu .section-title { margin-bottom: 0.4rem; }
+    #menu .section-sub  { margin-bottom: 2.8rem; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4rem;
+    }
+    .menu-card { background: var(--card); border-radius: 8px; overflow: hidden; }
+    .menu-card-header {
+      background: var(--yellow);
+      color: var(--black);
+      font-family: var(--ff-disp);
+      font-size: 1rem;
+      letter-spacing: 0.1em;
+      padding: 0.75rem 1.2rem;
+    }
+    .menu-card-body { padding: 1.4rem 1.2rem; }
+
+    .menu-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.45rem 0;
+      border-bottom: 1px solid rgba(245,197,24,0.1);
+      color: var(--cream);
+      font-size: 0.88rem;
+    }
+    .menu-item:last-of-type { border-bottom: none; }
+    .menu-item-left { display: flex; align-items: center; gap: 0.45rem; }
+    .menu-item-left img { width: 15px; height: 15px; }
+    .menu-star { color: var(--yellow); font-size: 0.75rem; flex-shrink: 0; }
+
+    .menu-note {
+      margin-top: 1rem;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.78rem;
+      color: var(--yellow);
+      opacity: 0.8;
+    }
+
+    .menu-price {
+      margin-top: 2rem;
+      text-align: center;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      color: var(--brown);
+      font-size: 1rem;
+      padding: 1rem 1.5rem;
+      border: 1px dashed var(--brown);
+      border-radius: 8px;
+      opacity: 0.9;
+    }
+
+    @media (max-width: 768px) { .menu-grid { grid-template-columns: 1fr; } }
+
+    /* ——— GALLERY ——— */
+    #gallery {
+      background: var(--black);
+      padding: 5.5rem 0;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      margin-top: 2.5rem;
+    }
+    .gallery-item {
+      border-radius: 8px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      position: relative;
+    }
+    .gallery-item img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      transition: transform 0.4s ease, border-color 0.3s;
+    }
+    .gallery-item:hover img {
+      transform: scale(1.06);
+      border-color: var(--yellow);
+    }
+
+    @media (max-width: 768px) { .gallery-grid { grid-template-columns: 1fr; } }
+
+    /* ——— ABOUT ——— */
+    #about {
+      background: var(--cream);
+      padding: 5.5rem 0;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+    .about-img img {
+      width: 100%;
+      border-radius: 8px;
+      border: 2px solid var(--yellow);
+      display: block;
+    }
+    .about-heading {
+      font-family: var(--ff-disp);
+      font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+      color: var(--brown);
+      letter-spacing: 0.03em;
+      margin-bottom: 0.4rem;
+    }
+    .about-italic {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      color: var(--brown);
+      font-size: 1rem;
+      opacity: 0.8;
+      margin-bottom: 1.2rem;
+    }
+    .about-body {
+      color: #2a1a0a;
+      font-size: 0.93rem;
+      line-height: 1.85;
+      margin-bottom: 2rem;
+    }
+    .about-stats { display: flex; gap: 2.5rem; flex-wrap: wrap; }
+    .about-stat-value {
+      font-family: var(--ff-disp);
+      font-size: 1.3rem;
+      color: var(--brown);
+      letter-spacing: 0.04em;
+    }
+    .about-stat-label {
+      font-size: 0.72rem;
+      color: var(--brown);
+      opacity: 0.65;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* ——— REVIEWS ——— */
+    #reviews {
+      background: var(--black);
+      padding: 5.5rem 0;
+    }
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .review-card {
+      border: 1px solid var(--brown);
+      border-radius: 8px;
+      padding: 2rem 1.5rem;
+      background: rgba(107,58,31,0.07);
+    }
+    .review-stars {
+      color: var(--yellow);
+      font-size: 0.85rem;
+      letter-spacing: 0.12em;
+      margin-bottom: 1rem;
+    }
+    .review-text {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      color: var(--cream);
+      font-size: 0.88rem;
+      line-height: 1.75;
+      margin-bottom: 1rem;
+    }
+    .review-source {
+      font-size: 0.72rem;
+      color: var(--yellow);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.75;
+    }
+
+    @media (max-width: 768px) { .reviews-grid { grid-template-columns: 1fr; } }
+
+    /* ——— CONTACT ——— */
+    #contact {
+      background: var(--card);
+      padding: 5.5rem 0;
+    }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+    }
+
+    .info-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.88rem;
+      color: var(--cream);
+    }
+    .info-row img { width: 19px; height: 19px; margin-top: 2px; flex-shrink: 0; }
+    .info-row a { color: var(--yellow); text-decoration: none; }
+    .info-row a:hover { text-decoration: underline; }
+
+    .hours-label {
+      font-family: var(--ff-disp);
+      font-size: 0.9rem;
+      color: var(--yellow);
+      letter-spacing: 0.1em;
+      margin: 1.4rem 0 0.6rem;
+    }
+    .hours-table { width: 100%; margin-bottom: 1rem; }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.38rem 0;
+      border-bottom: 1px solid rgba(245,197,24,0.1);
+      font-size: 0.86rem;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: var(--cream); opacity: 0.8; }
+    .hours-time { color: var(--yellow); text-align: right; }
+    .hours-special { color: var(--yellow); font-weight: 500; }
+
+    .contact-note {
+      font-family: var(--ff-serif);
+      font-style: italic;
+      font-size: 0.82rem;
+      color: var(--yellow);
+      opacity: 0.75;
+      margin-bottom: 1.5rem;
+    }
+
+    .map-wrap { border-radius: 8px; overflow: hidden; }
+
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; }
+    .form-label {
+      font-size: 0.75rem;
+      color: var(--yellow);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .form-input, .form-textarea {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(245,197,24,0.28);
+      border-radius: 6px;
+      padding: 0.68rem 1rem;
+      color: var(--cream);
+      font-family: var(--ff-body);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    .form-input:focus, .form-textarea:focus { border-color: var(--yellow); }
+    .form-textarea { resize: vertical; min-height: 120px; }
+
+    .form-btn {
+      align-self: flex-start;
+      background: var(--yellow);
+      color: var(--black);
+      border: none;
+      border-radius: 6px;
+      padding: 0.85rem 2rem;
+      font-family: var(--ff-disp);
+      font-size: 1.05rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .form-btn:hover  { background: #e6b800; }
+    .form-btn:active { transform: scale(0.98); }
+
+    .form-success {
+      display: none;
+      background: rgba(245,197,24,0.09);
+      border: 1px solid var(--yellow);
+      border-radius: 6px;
+      padding: 1.2rem;
+      font-family: var(--ff-serif);
+      font-style: italic;
+      color: var(--yellow);
+      text-align: center;
+    }
+
+    @media (max-width: 768px) {
+      .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    }
+
+    /* ——— FOOTER ——— */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(245,197,24,0.15);
+      padding: 2.5rem 2rem;
+    }
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-name {
+      font-family: var(--ff-disp);
+      font-size: 1.75rem;
+      color: var(--yellow);
+      letter-spacing: 0.05em;
+    }
+    .footer-sub { font-size: 0.78rem; color: var(--cream); opacity: 0.5; margin-top: 0.2rem; }
+    .footer-copy { text-align: center; font-size: 0.78rem; color: var(--cream); opacity: 0.45; }
+    .footer-links { text-align: right; display: flex; flex-direction: column; gap: 0.3rem; }
+    .footer-links a {
+      color: var(--yellow);
+      text-decoration: none;
+      font-size: 0.83rem;
+      transition: opacity 0.2s;
+    }
+    .footer-links a:hover { opacity: 0.65; }
+
+    @media (max-width: 768px) {
+      .footer-inner { grid-template-columns: 1fr; text-align: center; }
+      .footer-links { text-align: center; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-icons { flex-direction: column; gap: 0.7rem; }
+      .hero-sep   { display: none; }
+      .about-stats { gap: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PROGRESS BAR -->
+  <div id="progress-bar"></div>
+
+  <!-- NAVBAR -->
+  <nav>
+    <a class="nav-brand" href="#hero">
+      <span class="nav-brand-name">BALLEKES</span>
+      <span class="nav-brand-sub">Boulettes Belges · Bruxelles</span>
+    </a>
+    <div class="nav-right">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#concept" data-fr="Concept" data-en="Concept">Concept</a></li>
+        <li><a href="#menu"    data-fr="Menu"    data-en="Menu">Menu</a></li>
+        <li><a href="#contact" data-fr="Contact" data-en="Contact">Contact</a></li>
+      </ul>
+      <div class="lang-toggle">
+        <button id="btnFR" class="active" onclick="setLang('fr')">FR</button>
+        <span class="lang-sep">|</span>
+        <button id="btnEN" onclick="setLang('en')">EN</button>
+      </div>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <i class="fas fa-bars" id="hamburgerIcon"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════ HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+
+      <div class="hero-badge fade-up"
+           data-fr="Travelers' Choice · 4.3★ Google · Sainte-Catherine"
+           data-en="Travelers' Choice · 4.3★ Google · Sainte-Catherine">
+        Travelers' Choice · 4.3★ Google · Sainte-Catherine
+      </div>
+
+      <h1 class="hero-title fade-up">BALLEKES</h1>
+
+      <p class="hero-sub fade-up">
+        <span data-fr="La boulette belge authentique —"
+              data-en="Authentic Belgian meatballs —">La boulette belge authentique —</span><br>
+        <span data-fr="la recette de nos grand-mères, réinventée"
+              data-en="our grandmothers' recipe, reinvented">la recette de nos grand-mères, réinventée</span>
+      </p>
+
+      <p class="hero-quote fade-up">
+        <span data-fr="&quot;Belgissime et excellent — 100% bœuf belge.&quot;"
+              data-en="&quot;Belgissime and excellent — 100% Belgian beef.&quot;">"Belgissime et excellent — 100% bœuf belge."</span>
+      </p>
+
+      <div class="hero-icons fade-up">
+        <div class="hero-icon-item">
+          <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f969.svg" alt="">
+          <span data-fr="Bœuf belge" data-en="Belgian beef">Bœuf belge</span>
+        </div>
+        <span class="hero-sep">·</span>
+        <div class="hero-icon-item">
+          <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f35f.svg" alt="">
+          <span data-fr="Frites Bintje" data-en="Bintje fries">Frites Bintje</span>
+        </div>
+        <span class="hero-sep">·</span>
+        <div class="hero-icon-item">
+          <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f37a.svg" alt="">
+          <span data-fr="Bière belge" data-en="Belgian beer">Bière belge</span>
+        </div>
+      </div>
+
+      <p class="hero-info fade-up">
+        <span data-fr="Commandez au comptoir · Servi en casserole en fonte"
+              data-en="Order at the counter · Served in cast iron casseroles">Commandez au comptoir · Servi en casserole en fonte</span>
+      </p>
+
+      <div class="hero-open fade-up">
+        <div class="pulse-dot"></div>
+        <span data-fr="Sam: non-stop 12:00–23:00 · Lun–Dim ouvert"
+              data-en="Sat: non-stop 12:00–23:00 · Mon–Sun open">Sam: non-stop 12:00–23:00 · Lun–Dim ouvert</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ CONCEPT -->
+  <section id="concept">
+    <div class="container">
+      <div class="concept-grid">
+
+        <div class="concept-card fade-up">
+          <img class="concept-icon"
+               src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f969.svg" alt="">
+          <div class="concept-title" data-fr="100% bœuf belge" data-en="100% Belgian beef">100% bœuf belge</div>
+          <p class="concept-text">
+            <span data-fr="Nos boulettes sont faites de bœuf, porc et poulet belges — élevés humainement, sourcés localement. Roulées à la main chaque jour."
+                  data-en="Our meatballs are made of Belgian beef, pork and chicken — humanely raised, locally sourced. Hand-rolled every day.">Nos boulettes sont faites de bœuf, porc et poulet belges — élevés humainement, sourcés localement. Roulées à la main chaque jour.</span>
+          </p>
+        </div>
+
+        <div class="concept-card fade-up">
+          <img class="concept-icon"
+               src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f35f.svg" alt="">
+          <div class="concept-title" data-fr="Frites Bintje fraîches" data-en="Fresh Bintje fries">Frites Bintje fraîches</div>
+          <p class="concept-text">
+            <span data-fr="Pommes de terre Bintje locales, coupées fraîches et cuites à la belge — croustillantes et dorées."
+                  data-en="Local Bintje potatoes, freshly cut and fried the Belgian way — crispy and golden.">Pommes de terre Bintje locales, coupées fraîches et cuites à la belge — croustillantes et dorées.</span>
+          </p>
+        </div>
+
+        <div class="concept-card fade-up">
+          <img class="concept-icon"
+               src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f37a.svg" alt="">
+          <div class="concept-title" data-fr="Bières belges" data-en="Belgian beers">Bières belges</div>
+          <p class="concept-text">
+            <span data-fr="Grande sélection de bières brassées localement — pour accompagner vos boulettes comme il se doit."
+                  data-en="Large selection of locally brewed beers — to accompany your meatballs as they deserve.">Grande sélection de bières brassées localement — pour accompagner vos boulettes comme il se doit.</span>
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ MENU -->
+  <section id="menu">
+    <div class="container">
+
+      <div class="text-center fade-up">
+        <h2 class="section-title"
+            data-fr="Composez Votre Assiette"
+            data-en="Build Your Plate">Composez Votre Assiette</h2>
+        <p class="section-sub">
+          <span data-fr="Choisissez votre boulette · votre sauce · votre accompagnement · commandez au comptoir"
+                data-en="Choose your meatball · your sauce · your side · order at the counter">Choisissez votre boulette · votre sauce · votre accompagnement · commandez au comptoir</span>
+        </p>
+      </div>
+
+      <div class="menu-grid fade-up">
+
+        <!-- Boulettes -->
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <span data-fr="VOS BOULETTES" data-en="YOUR MEATBALLS">VOS BOULETTES</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Bœuf 100% belge" data-en="100% Belgian beef">Bœuf 100% belge</span>
+              </span>
+              <span class="menu-star">★</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Porc &amp; poulet" data-en="Pork &amp; chicken">Porc &amp; poulet</span>
+              </span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f33f.svg" alt="">
+                <span data-fr="Végétarienne" data-en="Vegetarian">Végétarienne</span>
+              </span>
+            </div>
+            <p class="menu-note"
+               data-fr="Roulées à la main · fraîches chaque jour"
+               data-en="Hand-rolled · fresh every day">Roulées à la main · fraîches chaque jour</p>
+          </div>
+        </div>
+
+        <!-- Sauces -->
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <span data-fr="VOS SAUCES" data-en="YOUR SAUCES">VOS SAUCES</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Tomate maison" data-en="House tomato">Tomate maison</span>
+              </span>
+              <span class="menu-star">★</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Champignons" data-en="Mushrooms">Champignons</span>
+              </span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Fromage fondant" data-en="Melted cheese">Fromage fondant</span>
+              </span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Bière belge" data-en="Belgian beer">Bière belge</span>
+              </span>
+              <span class="menu-star">★</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Poivre" data-en="Pepper">Poivre</span>
+              </span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Sauce du mois (surprise!)" data-en="Sauce of the month (surprise!)">Sauce du mois (surprise!)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accompagnements -->
+        <div class="menu-card">
+          <div class="menu-card-header">
+            <span data-fr="VOS ACCOMPAGNEMENTS" data-en="YOUR SIDES">VOS ACCOMPAGNEMENTS</span>
+          </div>
+          <div class="menu-card-body">
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Frites Bintje fraîches" data-en="Fresh Bintje fries">Frites Bintje fraîches</span>
+              </span>
+              <span class="menu-star">★</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Croquettes de pommes de terre" data-en="Potato croquettes">Croquettes de pommes de terre</span>
+              </span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Salade fraîche" data-en="Fresh salad">Salade fraîche</span>
+              </span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-left">
+                <span data-fr="Pure (purée maison)" data-en="Pure (house mash)">Pure (purée maison)</span>
+              </span>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /menu-grid -->
+
+      <div class="menu-price fade-up">
+        <span data-fr="~€10 pour boulette + sauce + accompagnement + boisson"
+              data-en="~€10 for meatball + sauce + side + drink">~€10 pour boulette + sauce + accompagnement + boisson</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ GALLERY -->
+  <section id="gallery">
+    <div class="container">
+      <div class="text-center fade-up">
+        <h2 class="section-title light"
+            data-fr="Nos Boulettes"
+            data-en="Our Meatballs">Nos Boulettes</h2>
+      </div>
+      <div class="gallery-grid">
+        <div class="gallery-item fade-up">
+          <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=800&auto=format&fit=crop"
+               alt="Boulettes belges">
+        </div>
+        <div class="gallery-item fade-up">
+          <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?w=800&auto=format&fit=crop"
+               alt="Plat BALLEKES">
+        </div>
+        <div class="gallery-item fade-up">
+          <img src="https://images.unsplash.com/photo-1558030006-450675393462?w=800&auto=format&fit=crop"
+               alt="Cuisine belge">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ ABOUT -->
+  <section id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-img fade-up">
+          <img src="https://images.unsplash.com/photo-1529042410759-befb1204b468?w=800&auto=format&fit=crop"
+               alt="BALLEKES — la recette de nos grand-mères">
+        </div>
+
+        <div class="fade-up">
+          <h2 class="about-heading"
+              data-fr="La recette de nos grand-mères."
+              data-en="Our grandmothers' recipe.">La recette de nos grand-mères.</h2>
+          <p class="about-italic"
+             data-fr="Deux Belges, une passion, une tradition."
+             data-en="Two Belgians, one passion, one tradition.">Deux Belges, une passion, une tradition.</p>
+          <p class="about-body">
+            <span data-fr="Deux fondateurs — l'un d'Anvers, l'autre de Bruxelles — ont grandi en mangeant des BALLEKES chez leurs grand-mères. En 2016, ils ont décidé de partager cette tradition avec Bruxelles. Aujourd'hui, BALLEKES c'est 100% bœuf belge, des frites Bintje fraîches et les meilleures bières du monde — dans un cadre trendy à deux pas de la Place Sainte-Catherine."
+                  data-en="Two founders — one from Antwerp, one from Brussels — grew up eating BALLEKES at their grandmothers'. In 2016, they decided to share this tradition with Brussels. Today, BALLEKES means 100% Belgian beef, fresh Bintje fries and the world's best beers — in a trendy setting steps from Place Sainte-Catherine.">Deux fondateurs — l'un d'Anvers, l'autre de Bruxelles — ont grandi en mangeant des BALLEKES chez leurs grand-mères. En 2016, ils ont décidé de partager cette tradition avec Bruxelles. Aujourd'hui, BALLEKES c'est 100% bœuf belge, des frites Bintje fraîches et les meilleures bières du monde — dans un cadre trendy à deux pas de la Place Sainte-Catherine.</span>
+          </p>
+          <div class="about-stats">
+            <div class="about-stat">
+              <div class="about-stat-value">4.3★</div>
+              <div class="about-stat-label">Google</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-value"
+                   data-fr="Depuis 2016"
+                   data-en="Since 2016">Depuis 2016</div>
+              <div class="about-stat-label"
+                   data-fr="Fondé"
+                   data-en="Founded">Fondé</div>
+            </div>
+            <div class="about-stat">
+              <div class="about-stat-value">Sainte-Catherine</div>
+              <div class="about-stat-label">Bruxelles</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="text-center fade-up">
+        <h2 class="section-title light"
+            data-fr="Ce que disent nos clients"
+            data-en="What our clients say">Ce que disent nos clients</h2>
+      </div>
+      <div class="reviews-grid">
+
+        <div class="review-card fade-up">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Good concept and very friendly staff. Meatballs are great, even the veggie ones. Nice place for a quick affordable lunch."</p>
+          <div class="review-source">TripAdvisor</div>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text">"Coming from Sweden — the land of meatballs — I was very pleased with the Belgian style. Tasty and well cooked."</p>
+          <div class="review-source">TripAdvisor</div>
+        </div>
+
+        <div class="review-card fade-up">
+          <div class="review-stars">★★★★★</div>
+          <p class="review-text"
+             data-fr="&quot;Soigné, belgissime et excellent. Le restaurant Ballekes est une adresse gourmande à deux pas de la Place Sainte-Catherine.&quot;"
+             data-en="&quot;Refined, thoroughly Belgian and excellent. BALLEKES is a gourmet address steps from Place Sainte-Catherine.&quot;">"Soigné, belgissime et excellent. Le restaurant Ballekes est une adresse gourmande à deux pas de la Place Sainte-Catherine."</p>
+          <div class="review-source">Guide</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ CONTACT -->
+  <section id="contact">
+    <div class="container">
+
+      <div class="fade-up" style="margin-bottom:2.5rem;">
+        <h2 class="section-title light"
+            data-fr="Nous trouver"
+            data-en="Find us">Nous trouver</h2>
+      </div>
+
+      <div class="contact-grid">
+
+        <!-- LEFT: infos + map -->
+        <div class="fade-up">
+
+          <div class="info-row">
+            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4cd.svg" alt="">
+            <span>Rue Sainte-Catherine 37, 1000 Bruxelles</span>
+          </div>
+          <div class="info-row">
+            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f4e7.svg" alt="">
+            <a href="mailto:info@ballekes.be">info@ballekes.be</a>
+          </div>
+          <div class="info-row">
+            <img src="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/svg/1f310.svg" alt="">
+            <a href="https://ballekes.be" target="_blank" rel="noopener">ballekes.be</a>
+          </div>
+
+          <div class="hours-label"
+               data-fr="HORAIRES"
+               data-en="HOURS">HORAIRES</div>
+          <div class="hours-table">
+            <div class="hours-row">
+              <span class="hours-day" data-fr="Lun–Jeu" data-en="Mon–Thu">Lun–Jeu</span>
+              <span class="hours-time">12:00–15:00 &amp; 18:00–22:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day" data-fr="Vendredi" data-en="Friday">Vendredi</span>
+              <span class="hours-time">12:00–15:00 &amp; 18:00–23:00</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day hours-special" data-fr="Samedi" data-en="Saturday">Samedi</span>
+              <span class="hours-time hours-special"
+                    data-fr="12:00–23:00 (non-stop!)"
+                    data-en="12:00–23:00 (non-stop!)">12:00–23:00 (non-stop!)</span>
+            </div>
+            <div class="hours-row">
+              <span class="hours-day" data-fr="Dimanche" data-en="Sunday">Dimanche</span>
+              <span class="hours-time">12:00–21:30</span>
+            </div>
+          </div>
+
+          <p class="contact-note">
+            <span data-fr="Commandez au comptoir · Terrasse disponible"
+                  data-en="Order at the counter · Terrace available">Commandez au comptoir · Terrasse disponible</span>
+          </p>
+
+          <div class="map-wrap">
+            <iframe
+              src="https://www.google.com/maps?q=Rue+Sainte-Catherine+37,+1000+Bruxelles&output=embed"
+              width="100%" height="320"
+              style="border:0;border-radius:8px;display:block;"
+              allowfullscreen loading="lazy"
+              title="BALLEKES — Rue Sainte-Catherine 37, Bruxelles">
+            </iframe>
+          </div>
+
+        </div>
+
+        <!-- RIGHT: form -->
+        <div class="fade-up">
+          <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+            <div class="form-group">
+              <label class="form-label" for="fname"
+                     data-fr="Nom" data-en="Name">Nom</label>
+              <input class="form-input" type="text" id="fname" name="name" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="femail"
+                     data-fr="Email" data-en="Email">Email</label>
+              <input class="form-input" type="email" id="femail" name="email" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="fmessage"
+                     data-fr="Message" data-en="Message">Message</label>
+              <textarea class="form-textarea" id="fmessage" name="message" required></textarea>
+            </div>
+            <button type="submit" class="form-btn">
+              <span data-fr="Envoyer →" data-en="Send →">Envoyer →</span>
+            </button>
+          </form>
+          <div class="form-success" id="formSuccess">
+            <span data-fr="Merci ! Nous vous répondrons bientôt."
+                  data-en="Thanks! We'll get back to you soon.">Merci ! Nous vous répondrons bientôt.</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════ FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-name">BALLEKES</div>
+        <div class="footer-sub"
+             data-fr="Boulettes Belges · Rue Sainte-Catherine 37 · Bruxelles"
+             data-en="Belgian Meatballs · Rue Sainte-Catherine 37 · Brussels">Boulettes Belges · Rue Sainte-Catherine 37 · Bruxelles</div>
+      </div>
+      <div class="footer-copy">© 2026 · BALLEKES · Est. 2016 · Bruxelles</div>
+      <div class="footer-links">
+        <a href="https://ballekes.be" target="_blank" rel="noopener">ballekes.be</a>
+        <a href="https://facebook.com/ballekes" target="_blank" rel="noopener">Facebook</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* ——— PROGRESS BAR ——— */
+    const bar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement.scrollHeight - window.innerHeight;
+      bar.style.width = h > 0 ? (window.scrollY / h * 100) + '%' : '0%';
+    }, { passive: true });
+
+    /* ——— HAMBURGER ——— */
+    const hamburger    = document.getElementById('hamburger');
+    const navLinks     = document.getElementById('navLinks');
+    const hamburgerIcon = document.getElementById('hamburgerIcon');
+
+    hamburger.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      hamburgerIcon.className = open ? 'fas fa-xmark' : 'fas fa-bars';
+      document.body.style.overflow = open ? 'hidden' : '';
+    });
+
+    navLinks.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        hamburgerIcon.className = 'fas fa-bars';
+        document.body.style.overflow = '';
+      });
+    });
+
+    /* ——— LANGUAGE TOGGLE ——— */
+    let lang = 'fr';
+
+    function setLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.getElementById('btnFR').classList.toggle('active', l === 'fr');
+      document.getElementById('btnEN').classList.toggle('active', l === 'en');
+
+      document.querySelectorAll('[data-fr][data-en]').forEach(el => {
+        const val = l === 'fr' ? el.dataset.fr : el.dataset.en;
+        el.innerHTML = val;
+      });
+    }
+
+    /* ——— INTERSECTION OBSERVER (fade-up) ——— */
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+
+    /* ——— CONTACT FORM ——— */
+    function handleSubmit(e) {
+      e.preventDefault();
+      document.getElementById('contactForm').style.display = 'none';
+      const success = document.getElementById('formSuccess');
+      success.style.display = 'block';
+      const msg = success.querySelector('[data-fr]');
+      if (msg) msg.innerHTML = lang === 'fr' ? msg.dataset.fr : msg.dataset.en;
+    }
+  </script>
+
+</body>
+</html>
